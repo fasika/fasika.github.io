@@ -1,0 +1,3 @@
+# Keep the CV private (not published to GitHub Pages)
+*.pdf
+.DS_Store
