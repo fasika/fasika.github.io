@@ -6,19 +6,19 @@
 /* ---------- Theme tokens ---------- */
 :root {
   /* Palette: Aubergine #312335 · Royal purple #5b2655 · Rose #f2d0c4 · Off-white #ebe7e0 */
-  --bg: #ebe7e0;             /* off-white */
-  --bg-soft: #e2dcd3;
-  --surface: #f4f1ec;
-  --ink: #312335;            /* aubergine */
-  --ink-soft: #594a5c;
-  --ink-faint: #76687a;
-  --rule: #d6cec4;
+  --bg: #ffffff;             /* white */
+  --bg-soft: #f4f1ec;
+  --surface: #fbfaf8;
+  --ink: #1a1a1a;            /* near-black */
+  --ink-soft: #4a4a4a;
+  --ink-faint: #6e6e6e;
+  --rule: #e6e1da;
   --accent: #5b2655;         /* royal purple */
   --accent-ink: #5b2655;
   --accent-soft: #f2d0c4;    /* rose */
   --secondary: #5b2655;
-  --on-accent: #ebe7e0;
-  --shadow: 0 1px 2px rgba(49, 35, 53, .06), 0 8px 24px rgba(49, 35, 53, .07);
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(26, 26, 26, .05), 0 8px 24px rgba(26, 26, 26, .06);
 
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
