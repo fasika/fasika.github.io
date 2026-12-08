@@ -23,7 +23,7 @@ const SITE_LINKS = [
              false → show a "Choose a time" button that opens it in a new tab
    -------------------------------------------------------------------------- */
 const SITE_BOOKING = {
-  url: "",      // e.g. https://calendar.app.google/XXXX  or  https://calendly.com/your-name/consultation
+  url: "https://calendly.com/fasikaye/30min",
   inline: true,
 };
 
@@ -104,6 +104,14 @@ const SITE_BOOKING = {
         // Google Calendar appointment pages need ?gv=true to render embedded
         if (url.hostname === "calendar.google.com" && !url.searchParams.has("gv")) {
           url.searchParams.set("gv", "true");
+        }
+        // Calendly inline embed: tell it where it's embedded and match site colors
+        // (colour options apply on paid Calendly plans; ignored otherwise)
+        if (url.hostname.endsWith("calendly.com")) {
+          url.searchParams.set("embed_type", "Inline");
+          if (location.hostname) url.searchParams.set("embed_domain", location.hostname);
+          url.searchParams.set("hide_gdpr_banner", "1");
+          url.searchParams.set("primary_color", "5b2655");
         }
         const frame = document.createElement("iframe");
         frame.src = url.href;
