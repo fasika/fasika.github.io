@@ -15,6 +15,18 @@ const SITE_LINKS = [
   { label: "GitHub",         url: "" }, // e.g. https://github.com/your-handle
 ];
 
+/* --------------------------------------------------------------------------
+   ✏️  CONSULTATION BOOKING — paste your booking page link here.
+   Works with Google Calendar appointment schedules, Calendly, Cal.com, etc.
+     url:    your public booking link ("" = show the email request card)
+     inline: true  → show the calendar right on the page
+             false → show a "Choose a time" button that opens it in a new tab
+   -------------------------------------------------------------------------- */
+const SITE_BOOKING = {
+  url: "",      // e.g. https://calendar.app.google/XXXX  or  https://calendly.com/your-name/consultation
+  inline: true,
+};
+
 (function () {
   const root = document.documentElement;
   root.classList.remove("no-js");
@@ -80,6 +92,39 @@ const SITE_LINKS = [
       list.appendChild(li);
     });
   });
+
+  /* ---------- Consultation booking ---------- */
+  const bookingSlot = document.querySelector("[data-booking]");
+  if (bookingSlot && SITE_BOOKING.url) {
+    let url;
+    try { url = new URL(SITE_BOOKING.url); } catch (e) { url = null; }
+    if (url && url.protocol === "https:") {
+      bookingSlot.innerHTML = "";
+      if (SITE_BOOKING.inline) {
+        // Google Calendar appointment pages need ?gv=true to render embedded
+        if (url.hostname === "calendar.google.com" && !url.searchParams.has("gv")) {
+          url.searchParams.set("gv", "true");
+        }
+        const frame = document.createElement("iframe");
+        frame.src = url.href;
+        frame.title = "Book a consultation";
+        frame.loading = "lazy";
+        frame.className = "booking-frame";
+        bookingSlot.appendChild(frame);
+        const alt = document.createElement("p");
+        alt.className = "booking-alt";
+        alt.innerHTML = 'Calendar not loading? <a target="_blank" rel="noopener">Open it in a new tab</a>.';
+        alt.querySelector("a").href = url.href;
+        bookingSlot.appendChild(alt);
+      } else {
+        const card = document.createElement("div");
+        card.className = "booking-fallback";
+        card.innerHTML = '<h3>Choose a time</h3><p>See my available consultation slots and book one in a couple of clicks.</p><a class="btn" target="_blank" rel="noopener">See available times</a>';
+        card.querySelector("a").href = url.href;
+        bookingSlot.appendChild(card);
+      }
+    }
+  }
 
   /* ---------- Portrait fallback ---------- */
   document.querySelectorAll(".portrait img").forEach((img) => {
