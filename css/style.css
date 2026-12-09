@@ -262,7 +262,7 @@ main { padding-bottom: 4rem; }
   /* offset frame for an editorial touch */
   content: "";
   position: absolute; inset: 10px;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border: 1px solid rgba(255, 255, 255, .55);
   border-radius: 190px 190px 8px 8px;
   pointer-events: none;
 }
