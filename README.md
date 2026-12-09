@@ -18,6 +18,8 @@ assets/             favicon.svg, add headshot.jpg here
 ## Quick edits
 
 - **Profile links** (Scholar, ORCID, LinkedIn, GitHub): fill in the URLs in `SITE_LINKS` at the top of `js/main.js`. They update every page. Links with an empty URL are hidden on the live site and show as dashed placeholders when you preview locally.
+- **Syllabi & evaluations**: put PDFs in `materials/` and add their paths to `COURSE_DOCS` in `js/main.js`. Courses without a file show an "On request" email link.
+- **Consultation booking**: the Calendly link is set in `SITE_BOOKING` in `js/main.js`.
 - **Headshot**: save a portrait photo as `assets/headshot.jpg` (about 800×1000 px). Until then, your initials are shown.
 - **Colors**: edit the CSS variables in `:root` (light) and `[data-theme="dark"]` (dark) at the top of `css/style.css`.
 

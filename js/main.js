@@ -27,6 +27,23 @@ const SITE_BOOKING = {
   inline: true,
 };
 
+/* --------------------------------------------------------------------------
+   ✏️  COURSE MATERIALS — syllabi and student evaluations (Teaching page).
+   Put the PDFs in the materials/ folder and enter their paths below,
+   e.g. syllabus: "materials/IDE552-syllabus-fall2025.pdf".
+   Leave a path as "" to show "On request" (an email link) instead.
+   -------------------------------------------------------------------------- */
+const COURSE_DOCS = {
+  "IDE 552": { syllabus: "", evaluation: "" },
+  "IDE 401": { syllabus: "", evaluation: "" },
+  "IDE 201": { syllabus: "", evaluation: "" },
+  "CFE 200": { syllabus: "", evaluation: "" },
+  "IDE 405": { syllabus: "", evaluation: "" },
+  "IDE 611": { syllabus: "", evaluation: "" },
+  "CFE 600": { syllabus: "", evaluation: "" },
+  "SEM 100": { syllabus: "", evaluation: "" },
+};
+
 (function () {
   const root = document.documentElement;
   root.classList.remove("no-js");
@@ -133,6 +150,23 @@ const SITE_BOOKING = {
       }
     }
   }
+
+  /* ---------- Course materials ---------- */
+  document.querySelectorAll(".course-table tr[data-course]").forEach((row) => {
+    const docs = COURSE_DOCS[row.dataset.course] || {};
+    row.querySelectorAll("td[data-doc]").forEach((cell) => {
+      const path = docs[cell.dataset.doc];
+      if (!path) return; // keep the "On request" link
+      const a = document.createElement("a");
+      a.className = "doc-link";
+      a.href = path;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = cell.dataset.doc === "syllabus" ? "Syllabus" : "Evaluations";
+      a.setAttribute("aria-label", `${row.dataset.course} ${a.textContent} (PDF, opens in new tab)`);
+      cell.replaceChildren(a);
+    });
+  });
 
   /* ---------- Portrait fallback ---------- */
   document.querySelectorAll(".portrait img").forEach((img) => {
